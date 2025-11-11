@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>길동이의 코딩 일기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="font-size-controls">
+                <button class="font-size-btn" id="fontSizeDecrease" aria-label="폰트 크기 감소" title="폰트 크기 감소">A-</button>
+                <button class="font-size-btn" id="fontSizeIncrease" aria-label="폰트 크기 증가" title="폰트 크기 증가">A+</button>
+            </div>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="다크모드 전환">
+                <span id="toggleIcon">🌙</span>
+                <span id="toggleText">다크모드</span>
+            </button>
+            <h1>길동이의 코딩 일기</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showForm()">일기쓰기</a></li>
+                    <li><a href="#" onclick="showList()">목록</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="diary-form" id="diaryForm">
+            <form id="diaryFormElement">
+                <div class="form-group">
+                    <label for="title">제목</label>
+                    <input type="text" id="title" name="title" placeholder="일기 제목을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="content">내용</label>
+                    <textarea id="content" name="content" placeholder="오늘의 일기를 작성해보세요" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">저장하기</button>
+            </form>
+        </div>
+
+        <div class="diary-list" id="diaryList" style="display: none;">
+            <h2>저장된 일기 목록</h2>
+            <div id="diaryItems"></div>
+        </div>
+    </main>
+
+    <!-- 일기 상세보기 모달 -->
+    <div id="diaryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-date" id="modalDate"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
